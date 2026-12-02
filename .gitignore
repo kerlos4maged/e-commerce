@@ -6,3 +6,4 @@ notes/
 .vercel
 
 utils/dummyData/
+.env*

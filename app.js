@@ -10,11 +10,16 @@ const hpp = require('hpp');
 const mongoSanitizer = require('express-mongo-sanitize');
 const helmet = require('helmet')
 const session = require('express-session');
+const swaggerUi = require('swagger-ui-express');
 
 const { createOrderOnline } = require('./controllers/order_controller');
 
 dotenv.config({ path: "config/config.env" })
 const app = express()
+
+const swaggerDocument = require('./swagger.json');
+
+app.use('/', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 
 // require files in your application -> Middleware 
@@ -57,7 +62,7 @@ const limit = rateLimit({
 
 app.use(limit)
 
-// used sessions package for secure sessions and secure from scrf attacks.
+// used sessions package for secure sessions and secure from csrf attacks.
 
 app.use(
     session({
@@ -118,7 +123,7 @@ app.use(globalError)
 const port = process.env.port || 3000
 
 const server = app.listen(port, () => {
-
+    console.log(`server is running on port ${port} in ${process.env.NODE_ENV} mode`)
 })
 
 // you have an Events in Express to make handling for errors -> will return list -> will return callback function
