@@ -19,16 +19,31 @@ const app = express()
 
 const swaggerDocument = require('./swagger.json');
 
+
+// لازم قبل أي middleware، عشان req.protocol يرجع https على Vercel
+app.set('trust proxy', 1);
+
+// ... باقي الـ middlewares والـ routes بتاعتك (cors, json, routes...)
+
+// Swagger docs
 app.use(
-  '/',
+  '/api-docs',
   swaggerUi.serve,
-  swaggerUi.setup(swaggerDocument, {
-    customCssUrl: 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css',
-    customJs: [
-      'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js',
-      'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-standalone-preset.js',
-    ],
-  })
+  (req, res, next) => {
+    const doc = {
+      ...swaggerDocument,
+      host: req.get('host'),
+      schemes: [req.protocol],
+    };
+
+    return swaggerUi.setup(doc, {
+      customCssUrl: 'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css',
+      customJs: [
+        'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js',
+        'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-standalone-preset.js',
+      ],
+    })(req, res, next);
+  }
 );
 
 // require files in your application -> Middleware 
