@@ -6,14 +6,12 @@ const doc = {
     description: 'API documentation',
     version: '1.0.0',
   },
-  basePath: '/',
 };
 
 const outputFile = './swagger.json';
 const routes = [
   './app.js',
-  './routes/*.js',
-  // add every route file here
+  './routes/*.js'
 ];
 
 swaggerAutogen(outputFile, routes, doc);
