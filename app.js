@@ -27,7 +27,7 @@ app.set('trust proxy', 1);
 
 // Swagger docs
 app.use(
-  '/api-docs',
+  '/',
   swaggerUi.serve,
   (req, res, next) => {
     const doc = {
@@ -42,7 +42,7 @@ app.use(
         'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-bundle.js',
         'https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui-standalone-preset.js',
       ],
-    })(req, res, next);
+    });
   }
 );
 
@@ -153,13 +153,11 @@ const server = app.listen(port, () => {
 // you have an Events in Express to make handling for errors -> will return list -> will return callback function
 // inside on function have alot of events 
 // - unhandled for outside error express
-process.on("rejectionHandled", (error) => {
-
+process.on("rejectionHandled", () => {
     process.exit(1)
 })
 
-process.on("unhandledRejection", (error) => {
-
+process.on("unhandledRejection", () => {
     // this is mean will end all connection or any requests happend on server and after this will close the server
     server.close(() => {
         process.exit(1)
